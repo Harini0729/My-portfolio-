@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harini - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: linear-gradient(135deg, #f5f1e8 0%, #faf8f3 100%); overflow-x: hidden; }
+
+        .page {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 80px 60px; position: relative; text-align: center;
+        }
+
+        /* SCROLL REVEAL */
+        .reveal { opacity: 0; transform: translateY(38px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.12s; }
+        .reveal-delay-2 { transition-delay: 0.24s; }
+        .reveal-delay-3 { transition-delay: 0.36s; }
+        .reveal-delay-4 { transition-delay: 0.48s; }
+        .reveal-delay-5 { transition-delay: 0.60s; }
+        .reveal-delay-6 { transition-delay: 0.72s; }
+
+        /* LEAF DECOR */
+        .leaf-decor { position: absolute; opacity: 0.13; z-index: 0; pointer-events: none; }
+        .leaf-top-left { top: 40px; left: 40px; width: 110px; height: 110px; }
+        .leaf-bottom-right { bottom: 40px; right: 40px; width: 130px; height: 130px; transform: rotate(180deg); }
+
+        /* PAGE 1 - COVER */
+        .cover-page { background: linear-gradient(135deg, #f5e6d3 0%, #faf0e6 50%, #e8dcc9 100%); }
+        .cover-content { text-align: center; z-index: 1; }
+
+        .logo-circle {
+            width: 140px; height: 140px; border-radius: 50%;
+            background: linear-gradient(135deg, #d4a59a 0%, #e8b9a5 100%);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 8px 32px rgba(212,165,154,0.4);
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+        @keyframes floatLogo {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .logo-initial { font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 700; color: #fff; }
+
+        /* DOLL NAME */
+        .title-wrap { position: relative; display: inline-block; margin-bottom: 20px; }
+        .main-title {
+            font-family: 'Playfair Display', serif; font-size: 86px; font-weight: 700;
+            color: #3d3226; letter-spacing: 10px; display: inline-block;
+        }
+        .main-title .letter {
+            display: inline-block; animation: dollBounce 2.2s ease-in-out infinite;
+            text-shadow: 0 4px 16px rgba(212,165,154,0.55);
+        }
+        .main-title .letter:nth-child(1) { animation-delay: 0s;    color: #c28a7d; }
+        .main-title .letter:nth-child(2) { animation-delay: 0.14s; color: #d4a59a; }
+        .main-title .letter:nth-child(3) { animation-delay: 0.28s; color: #b87c6e; }
+        .main-title .letter:nth-child(4) { animation-delay: 0.42s; color: #d4a59a; }
+        .main-title .letter:nth-child(5) { animation-delay: 0.56s; color: #c28a7d; }
+        .main-title .letter:nth-child(6) { animation-delay: 0.70s; color: #e8b9a5; }
+        @keyframes dollBounce {
+            0%,100% { transform: translateY(0) rotate(0deg); }
+            20% { transform: translateY(-13px) rotate(-4deg); }
+            40% { transform: translateY(-6px) rotate(2deg); }
+            60% { transform: translateY(-10px) rotate(-2deg); }
+            80% { transform: translateY(-4px) rotate(1deg); }
+        }
+
+        /* SPARKLES */
+        .sparkle-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 120%; height: 120%; pointer-events: none; }
+        .sparkle { position: absolute; font-size: 17px; animation: sparklePop 2.8s ease-in-out infinite; opacity: 0; }
+        .sparkle:nth-child(1) { top: -28px; left: 4%;  animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: -22px; right: 6%; animation-delay: 0.45s; }
+        .sparkle:nth-child(3) { top: 45%;  left: -6%; animation-delay: 0.9s; }
+        .sparkle:nth-child(4) { top: 45%;  right:-6%; animation-delay: 1.35s; }
+        .sparkle:nth-child(5) { bottom:-20px; left:14%; animation-delay: 1.8s; }
+        .sparkle:nth-child(6) { bottom:-20px; right:14%;animation-delay: 2.25s; }
+        @keyframes sparklePop {
+            0%,100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+            50%      { opacity: 1; transform: scale(1.3) rotate(25deg); }
+        }
+
+        .subtitle { font-size: 16px; color: #8b7355; margin-bottom: 28px; font-weight: 400; letter-spacing: 3px; }
+        .tagline { font-family: 'Dancing Script', cursive; font-size: 28px; color: #a8927d; max-width: 580px; margin: 0 auto; line-height: 1.6; }
+
+        /* SECTION TITLE */
+        .section-title { font-family: 'Playfair Display', serif; font-size: 44px; color: #3d3226; margin-bottom: 50px; text-align: center; position: relative; z-index: 1; }
+        .section-title::after { content: ''; display: block; width: 70px; height: 3px; background: linear-gradient(90deg,#d4a59a,#e8b9a5); margin: 16px auto 0; border-radius: 2px; }
+
+        /* PAGE 2 ABOUT */
+        .about-page { background: #faf8f3; }
+        .about-content { max-width: 780px; text-align: center; z-index: 1; }
+        .about-text { font-size: 16.5px; line-height: 2; color: #5a4a3a; margin-bottom: 22px; }
+        .quote { font-family: 'Dancing Script', cursive; font-size: 30px; color: #d4a59a; margin-top: 34px; font-weight: 600; }
+
+        /* SERVICES */
+        .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; max-width: 960px; width: 100%; z-index: 1; }
+        .service-card { background: #fff; border-radius: 22px; padding: 40px 26px; text-align: center; box-shadow: 0 8px 28px rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 16px 40px rgba(212,165,154,0.25); }
+        .service-icon { width: 78px; height: 78px; border-radius: 50%; background: linear-gradient(135deg,#f8d7da,#f5c6cb); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 34px; }
+        .service-title { font-family: 'Playfair Display', serif; font-size: 22px; color: #3d3226; margin-bottom: 12px; }
+        .service-desc { font-size: 14.5px; color: #6b5b4a; line-height: 1.7; }
+
+        /* PORTFOLIO */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1060px; width: 100%; z-index: 1; }
+        .portfolio-item { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 22px rgba(0,0,0,0.09); transition: transform 0.3s, box-shadow 0.3s; }
+        .portfolio-item:hover { transform: scale(1.04); box-shadow: 0 14px 36px rgba(212,165,154,0.25); }
+        .portfolio-label { padding: 16px; text-align: center; font-size: 14.5px; color: #3d3226; font-weight: 500; }
+
+        /* CONTENT WRITING */
+        .content-blocks { display: grid; gap: 24px; max-width: 860px; width: 100%; z-index: 1; }
+        .content-block { background: #fff; border-radius: 16px; padding: 28px 34px; box-shadow: 0 6px 20px rgba(0,0,0,0.07); border-left: 5px solid #d4a59a; text-align: left; }
+        .content-block-title { font-family: 'Playfair Display', serif; font-size: 21px; color: #3d3226; margin-bottom: 14px; }
+        .content-sample { font-size: 15px; color: #5a4a3a; line-height: 1.85; font-style: italic; }
+
+        /* QUOTE PAGE */
+        .quote-page { background: linear-gradient(135deg, #f5e6d3 0%, #e8dcc9 100%); }
+        .large-quote { font-family: 'Playfair Display', serif; font-size: 44px; color: #3d3226; text-align: center; max-width: 820px; line-height: 1.65; z-index: 1; }
+        .quote-accent { color: #d4a59a; font-weight: 700; }
+
+        /* SKILLS */
+        .skills-section { max-width: 900px; width: 100%; z-index: 1; }
+        .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+        .skill-item { background: #fff; border-radius: 16px; padding: 28px 20px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,0.07); }
+        .skill-icon-text { font-size: 34px; margin-bottom: 12px; }
+        .skill-name { font-size: 15px; color: #3d3226; font-weight: 500; }
+        .skill-tap-hint { font-size: 11px; color: #d4a59a; margin-top: 8px; letter-spacing: 1px; }
+        .skill-clickable { cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; }
+        .skill-clickable:hover { transform: translateY(-7px); box-shadow: 0 12px 30px rgba(212,165,154,0.3); }
+
+        /* CATEGORIES */
+        .categories-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; max-width: 1000px; width: 100%; z-index: 1; }
+        .category-item { background: #fff; border-radius: 18px; padding: 26px 14px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,0.07); transition: all 0.3s; }
+        .category-item:hover { background: linear-gradient(135deg,#f8d7da,#f5c6cb); transform: translateY(-6px); }
+        .category-emoji { font-size: 38px; margin-bottom: 14px; }
+        .category-name { font-size: 14.5px; color: #3d3226; font-weight: 500; }
+
+        /* CONTACT */
+        .contact-page { background: linear-gradient(135deg,#faf8f3 0%,#f5e6d3 100%); }
+        .contact-content { text-align: center; max-width: 680px; z-index: 1; }
+        .contact-title { font-family: 'Dancing Script', cursive; font-size: 54px; color: #d4a59a; margin-bottom: 34px; }
+        .workspace-illustration { width: 100%; max-width: 460px; height: 130px; margin: 0 auto 36px; background: linear-gradient(135deg,#e8dcc9,#d4c4b0); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 42px; letter-spacing: 8px; box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+        .contact-details { background: #fff; border-radius: 18px; padding: 36px 46px; box-shadow: 0 6px 22px rgba(0,0,0,0.08); margin-bottom: 28px; }
+        .contact-item { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 16px 0; font-size: 17px; color: #3d3226; }
+        .contact-icon { font-size: 22px; }
+        .thank-you { font-family: 'Playfair Display', serif; font-size: 23px; color: #8b7355; margin-top: 26px; }
+
+        /* NAV DOTS */
+        .nav-dots { position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 1000; display: flex; flex-direction: column; gap: 12px; }
+        .nav-dot { width: 11px; height: 11px; border-radius: 50%; background: #d4a59a; opacity: 0.3; cursor: pointer; transition: all 0.3s; }
+        .nav-dot.active { opacity: 1; transform: scale(1.4); }
+
+        /* POPUP */
+        #skillPopup { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 9999; align-items: center; justify-content: center; }
+        .popup-inner { background: #fff; border-radius: 22px; padding: 40px 36px; max-width: 360px; width: 90%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+
+        /* FLOATING PETALS */
+        .petal { position: fixed; pointer-events: none; z-index: 0; font-size: 18px; opacity: 0; animation: petalFall linear infinite; }
+        @keyframes petalFall {
+            0%   { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+            10%  { opacity: 0.6; }
+            90%  { opacity: 0.4; }
+            100% { opacity: 0; transform: translateY(105vh) rotate(380deg); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .services-grid, .portfolio-grid { grid-template-columns: 1fr 1fr; }
+            .skills-grid { grid-template-columns: 1fr 1fr; }
+            .categories-grid { grid-template-columns: repeat(2,1fr); }
+            .main-title { font-size: 60px; }
+        }
+        @media (max-width: 600px) {
+            .page { padding: 60px 20px; }
+            .services-grid, .portfolio-grid, .skills-grid { grid-template-columns: 1fr; }
+            .categories-grid { grid-template-columns: repeat(2,1fr); }
+            .main-title { font-size: 44px; letter-spacing: 5px; }
+            .section-title { font-size: 32px; }
+            .large-quote { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating Petals -->
+<div class="petal" style="left:5%;  animation-duration:7s;  animation-delay:0s;">&#127800;</div>
+<div class="petal" style="left:18%; animation-duration:9s;  animation-delay:1.5s;">&#10047;</div>
+<div class="petal" style="left:35%; animation-duration:6.5s;animation-delay:0.8s;">&#127802;</div>
+<div class="petal" style="left:52%; animation-duration:8s;  animation-delay:2.3s;">&#127800;</div>
+<div class="petal" style="left:68%; animation-duration:7.5s;animation-delay:0.4s;">&#10047;</div>
+<div class="petal" style="left:82%; animation-duration:6s;  animation-delay:1.8s;">&#127800;</div>
+<div class="petal" style="left:93%; animation-duration:9.5s;animation-delay:3.1s;">&#127802;</div>
+
+<!-- Nav Dots -->
+<div class="nav-dots">
+    <div class="nav-dot active" data-page="1"></div>
+    <div class="nav-dot" data-page="2"></div>
+    <div class="nav-dot" data-page="3"></div>
+    <div class="nav-dot" data-page="4"></div>
+    <div class="nav-dot" data-page="5"></div>
+    <div class="nav-dot" data-page="6"></div>
+    <div class="nav-dot" data-page="7"></div>
+    <div class="nav-dot" data-page="8"></div>
+    <div class="nav-dot" data-page="9"></div>
+    <div class="nav-dot" data-page="10"></div>
+</div>
+
+<!-- PAGE 1: COVER -->
+<div class="page cover-page" id="page1">
+    <svg class="leaf-decor leaf-top-left" viewBox="0 0 100 100"><path d="M50 10 Q70 30 60 50 Q50 70 30 60 Q10 50 20 30 Q30 10 50 10" fill="#a8927d" opacity="0.25"/></svg>
+    <div class="cover-content">
+        <div class="logo-circle reveal"><div class="logo-initial">H</div></div>
+        <div class="title-wrap reveal reveal-delay-1">
+            <div class="sparkle-container">
+                <span class="sparkle">&#10024;</span>
+                <span class="sparkle">&#128171;</span>
+                <span class="sparkle">&#11088;</span>
+                <span class="sparkle">&#10024;</span>
+                <span class="sparkle">&#128171;</span>
+                <span class="sparkle">&#127800;</span>
+            </div>
+            <h1 class="main-title">
+                <span class="letter">H</span><span class="letter">A</span><span class="letter">R</span><span class="letter">I</span><span class="letter">N</span><span class="letter">I</span>
+            </h1>
+        </div>
+        <p class="subtitle reveal reveal-delay-2">POSTER DESIGNER &amp; CONTENT WRITER</p>
+        <p class="tagline reveal reveal-delay-3">Creative Designs. Powerful Content. Meaningful Impact.</p>
+    </div>
+    <svg class="leaf-decor leaf-bottom-right" viewBox="0 0 100 100"><path d="M30 20 Q50 35 55 55 Q60 75 40 70 Q20 65 25 45 Q30 25 30 20" fill="#d4a59a" opacity="0.25"/></svg>
+</div>
+
+<!-- PAGE 2: ABOUT -->
+<div class="page about-page" id="page2">
+    <svg class="leaf-decor leaf-top-left" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#d4a59a" opacity="0.12"/></svg>
+    <div class="about-content">
+        <h2 class="section-title reveal">About Me</h2>
+        <p class="about-text reveal reveal-delay-1">Hello! I'm Harini, a passionate creative freelancer specializing in poster design and content writing. I believe every brand has a unique story to tell, and I'm here to help you tell yours through stunning visuals and compelling words.</p>
+        <p class="about-text reveal reveal-delay-2">With a keen eye for aesthetics and a love for words, I create designs that capture attention and content that resonates with your audience. Whether it's a vibrant poster for your business or engaging social media content, I bring creativity and professionalism to every project.</p>
+        <p class="quote reveal reveal-delay-3">Let's create something amazing together! &#10024;</p>
+    </div>
+</div>
+
+<!-- PAGE 3: SERVICES -->
+<div class="page" id="page3">
+    <h2 class="section-title reveal">What I Do</h2>
+    <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+            <div class="service-icon">&#127912;</div>
+            <h3 class="service-title">Poster Design</h3>
+            <p class="service-desc">Eye-catching digital posters for businesses, events, and promotions that make your brand stand out</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+            <div class="service-icon">&#128140;</div>
+            <h3 class="service-title">Invitation Design</h3>
+            <p class="service-desc">Elegant and personalized invitations for weddings, birthdays, and special occasions</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+            <div class="service-icon">&#9997;&#65039;</div>
+            <h3 class="service-title">Content Writing</h3>
+            <p class="service-desc">Engaging blog posts, social media captions, and website content that connects with readers</p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 4: DIGITAL POSTERS -->
+<div class="page" id="page4">
+    <h2 class="section-title reveal">Digital Poster Designs</h2>
+    <div class="portfolio-grid">
+
+        <div class="portfolio-item reveal reveal-delay-1">
+            <svg width="100%" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="foodBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a0a00"/><stop offset="100%" style="stop-color:#3d1a00"/></linearGradient>
+                    <linearGradient id="goldG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f5c842"/><stop offset="100%" style="stop-color:#e8a020"/></linearGradient>
+                </defs>
+                <rect width="400" height="260" fill="url(#foodBg)"/>
+                <rect x="0" y="0" width="400" height="4" fill="url(#goldG)"/>
+                <rect x="0" y="256" width="400" height="4" fill="url(#goldG)"/>
+                <circle cx="200" cy="90" r="55" fill="none" stroke="#f5c842" stroke-width="1.5" opacity="0.4"/>
+                <circle cx="200" cy="90" r="48" fill="#2a1200"/>
+                <text x="200" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#f5c842">&#127869;&#65039;</text>
+                <text x="200" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#f5c842" letter-spacing="4">FINE DINING</text>
+                <text x="200" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#ffffff" letter-spacing="3">SPICE GARDEN</text>
+                <line x1="60" y1="160" x2="340" y2="160" stroke="#f5c842" stroke-width="0.5" opacity="0.5"/>
+                <text x="200" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#c8a060" letter-spacing="2">AUTHENTIC SOUTH INDIAN CUISINE</text>
+                <rect x="120" y="196" width="160" height="28" rx="14" fill="url(#goldG)"/>
+                <text x="200" y="215" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a0a00" font-weight="bold" letter-spacing="2">BOOK A TABLE TODAY</text>
+            </svg>
+            <div class="portfolio-label">Restaurant Poster</div>
+        </div>
+
+        <div class="portfolio-item reveal reveal-delay-2">
+            <svg width="100%" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="bdayBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffe0f0"/><stop offset="100%" style="stop-color:#ffd6e8"/></linearGradient>
+                    <linearGradient id="pinkG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#e91e8c"/><stop offset="100%" style="stop-color:#ff6eb4"/></linearGradient>
+                </defs>
+                <rect width="400" height="260" fill="url(#bdayBg)"/>
+                <circle cx="30" cy="30" r="5" fill="#e91e8c" opacity="0.5"/>
+                <circle cx="370" cy="40" r="4" fill="#ffcc00" opacity="0.6"/>
+                <text x="200" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c2185b" letter-spacing="5">&#10024; YOU'RE INVITED &#10024;</text>
+                <text x="200" y="105" text-anchor="middle" font-family="'Dancing Script',cursive,Georgia,serif" font-size="38" fill="#e91e8c" font-weight="bold">Happy</text>
+                <text x="200" y="148" text-anchor="middle" font-family="'Dancing Script',cursive,Georgia,serif" font-size="38" fill="#c2185b" font-weight="bold">Birthday!</text>
+                <text x="200" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#7b1fa2" letter-spacing="3">PRIYA &#127874;</text>
+                <rect x="100" y="195" width="200" height="2" rx="1" fill="url(#pinkG)" opacity="0.6"/>
+                <text x="200" y="220" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#880e4f" letter-spacing="2">SATURDAY &middot; 7 PM &middot; VENUE NAME</text>
+                <text x="200" y="242" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#e91e8c" opacity="0.3">&#127880; &#127881; &#127880;</text>
+            </svg>
+            <div class="portfolio-label">Birthday Poster</div>
+        </div>
+
+        <div class="portfolio-item reveal reveal-delay-3">
+            <svg width="100%" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="openBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0d1b2a"/><stop offset="100%" style="stop-color:#1b2838"/></linearGradient>
+                    <linearGradient id="tealG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#00e5cc"/><stop offset="100%" style="stop-color:#00b4d8"/></linearGradient>
+                </defs>
+                <rect width="400" height="260" fill="url(#openBg)"/>
+                <polygon points="0,0 120,0 0,80" fill="#00e5cc" opacity="0.08"/>
+                <polygon points="400,260 280,260 400,180" fill="#00e5cc" opacity="0.08"/>
+                <rect x="30" y="30" width="340" height="200" rx="4" fill="none" stroke="#00e5cc" stroke-width="0.8" opacity="0.3"/>
+                <text x="200" y="75" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#00e5cc" letter-spacing="8">NOW OPEN</text>
+                <text x="200" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#ffffff" letter-spacing="2" font-weight="bold">GRAND</text>
+                <text x="200" y="155" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="url(#tealG)" letter-spacing="2" font-weight="bold">OPENING</text>
+                <text x="200" y="185" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#90caf9" letter-spacing="3">ELEGANCE BOUTIQUE</text>
+                <rect x="130" y="200" width="140" height="24" rx="12" fill="url(#tealG)" opacity="0.9"/>
+                <text x="200" y="216" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#0d1b2a" font-weight="bold" letter-spacing="2">26 JANUARY 2025</text>
+            </svg>
+            <div class="portfolio-label">Grand Opening Poster</div>
+        </div>
+
+        <div class="portfolio-item reveal reveal-delay-4">
+            <svg width="100%" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                <defs><radialGradient id="diwBg" cx="50%" cy="50%" r="70%"><stop offset="0%" style="stop-color:#3d0c02"/><stop offset="100%" style="stop-color:#1a0500"/></radialGradient></defs>
+                <rect width="400" height="260" fill="url(#diwBg)"/>
+                <text x="90" y="155" font-size="28" text-anchor="middle">&#129518;</text>
+                <text x="310" y="155" font-size="28" text-anchor="middle">&#129518;</text>
+                <text x="200" y="60" font-size="16" text-anchor="middle">&#10086; &#10086; &#10086;</text>
+                <text x="200" y="105" text-anchor="middle" font-family="'Dancing Script',Georgia,serif" font-size="42" fill="#f5c842" font-weight="bold">Diwali</text>
+                <text x="200" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#ff9800" letter-spacing="4">GREETINGS</text>
+                <text x="200" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#ffe082" letter-spacing="2">May your life be filled with</text>
+                <text x="200" y="198" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#ffe082" letter-spacing="2">light, love &amp; prosperity &#10024;</text>
+                <text x="200" y="240" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#f5c842" letter-spacing="5">HARINI DESIGNS</text>
+            </svg>
+            <div class="portfolio-label">Festival Greeting Poster</div>
+        </div>
+
+        <div class="portfolio-item reveal reveal-delay-5">
+            <svg width="100%" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="saleBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#7b2ff7"/><stop offset="100%" style="stop-color:#f107a3"/></linearGradient>
+                    <linearGradient id="whiteG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#ffffff" stop-opacity="0.9"/><stop offset="100%" style="stop-color:#f0e0ff" stop-opacity="0.9"/></linearGradient>
+                </defs>
+                <rect width="400" height="260" fill="url(#saleBg)"/>
+                <text x="200" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#ffe0ff" letter-spacing="6">LIMITED TIME OFFER</text>
+                <text x="200" y="120" text-anchor="middle" font-family="Impact,Georgia,serif" font-size="64" fill="#ffffff">50%</text>
+                <text x="200" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#ffe0ff" letter-spacing="4">OFF</text>
+                <rect x="70" y="162" width="260" height="1" fill="rgba(255,255,255,0.4)"/>
+                <text x="200" y="186" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#ffffff" letter-spacing="2">ON ALL PRODUCTS THIS WEEKEND</text>
+                <rect x="120" y="200" width="160" height="28" rx="14" fill="url(#whiteG)"/>
+                <text x="200" y="219" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#7b2ff7" font-weight="bold" letter-spacing="2">SHOP NOW &#128717;&#65039;</text>
+            </svg>
+            <div class="portfolio-label">Promotional Offer Poster</div>
+        </div>
+
+        <div class="portfolio-item reveal reveal-delay-6">
+            <svg width="100%" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="reelBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f8f0e3"/><stop offset="100%" style="stop-color:#ede0cc"/></linearGradient></defs>
+                <rect width="400" height="260" fill="url(#reelBg)"/>
+                <rect x="0" y="0" width="8" height="260" fill="#d4a59a"/>
+                <circle cx="360" cy="40" r="30" fill="#d4a59a" opacity="0.15"/>
+                <text x="220" y="75" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#8b7355" letter-spacing="4">NEW REEL</text>
+                <text x="210" y="118" text-anchor="middle" font-family="'Dancing Script',Georgia,cursive,serif" font-size="34" fill="#3d3226" font-weight="bold">Behind the</text>
+                <text x="210" y="155" text-anchor="middle" font-family="'Dancing Script',Georgia,cursive,serif" font-size="34" fill="#d4a59a" font-weight="bold">Scenes &#10024;</text>
+                <text x="210" y="185" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#8b7355" letter-spacing="3">HOW I CREATE MY DESIGNS</text>
+                <rect x="40" y="200" width="120" height="24" rx="12" fill="#d4a59a"/>
+                <text x="100" y="216" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#fff" letter-spacing="2">&#9654; WATCH NOW</text>
+            </svg>
+            <div class="portfolio-label">Instagram Reel Cover</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- PAGE 5: INVITATION DESIGNS -->
+<div class="page" id="page5">
+    <h2 class="section-title reveal">Invitation Designs</h2>
+    <div class="portfolio-grid">
+
+        <div class="portfolio-item reveal reveal-delay-1">
+            <svg width="100%" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="wedBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fff8f0"/><stop offset="100%" style="stop-color:#fdf0e8"/></linearGradient>
+                    <linearGradient id="wedGold" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#c9a84c"/><stop offset="100%" style="stop-color:#e8c97a"/></linearGradient>
+                </defs>
+                <rect width="400" height="280" fill="url(#wedBg)"/>
+                <rect x="12" y="12" width="376" height="256" fill="none" stroke="url(#wedGold)" stroke-width="1.5"/>
+                <text x="16" y="32" font-size="18" opacity="0.6">&#10047;</text>
+                <text x="372" y="32" font-size="18" opacity="0.6">&#10047;</text>
+                <text x="200" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#c9a84c" letter-spacing="5">&#128144; WEDDING INVITATION &#128144;</text>
+                <text x="200" y="95" text-anchor="middle" font-family="'Dancing Script',cursive,Georgia,serif" font-size="30" fill="#5a3a1a" font-weight="bold">Arjun</text>
+                <text x="200" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c9a84c">&amp;</text>
+                <text x="200" y="148" text-anchor="middle" font-family="'Dancing Script',cursive,Georgia,serif" font-size="30" fill="#5a3a1a" font-weight="bold">Meena</text>
+                <line x1="80" y1="162" x2="320" y2="162" stroke="#c9a84c" stroke-width="0.8" opacity="0.5"/>
+                <text x="200" y="182" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#7a5a3a" letter-spacing="2">TOGETHER WITH THEIR FAMILIES</text>
+                <text x="200" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#5a3a1a">&#128197; 15th February 2025</text>
+                <text x="200" y="225" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#5a3a1a">&#128205; Sri Mahalakshmi Hall, Chennai</text>
+                <text x="200" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#c9a84c" letter-spacing="3">YOUR PRESENCE IS OUR BLESSING</text>
+            </svg>
+            <div class="portfolio-label">Wedding Invitation</div>
+        </div>
+
+        <div class="portfolio-item reveal reveal-delay-2">
+            <svg width="100%" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+                <defs><radialGradient id="bdInvBg" cx="50%" cy="30%" r="80%"><stop offset="0%" style="stop-color:#fff0f8"/><stop offset="100%" style="stop-color:#ffe4f4"/></radialGradient></defs>
+                <rect width="400" height="280" fill="url(#bdInvBg)"/>
+                <ellipse cx="60" cy="95" rx="22" ry="26" fill="#ff80b4" opacity="0.8"/>
+                <ellipse cx="340" cy="85" rx="20" ry="24" fill="#a78bfa" opacity="0.8"/>
+                <text x="200" y="45" text-anchor="middle" font-size="14" opacity="0.5">&#11088; &#10024; &#11088;</text>
+                <text x="200" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#be185d" letter-spacing="4">YOU ARE INVITED TO</text>
+                <text x="200" y="118" text-anchor="middle" font-family="'Dancing Script',cursive,serif" font-size="44" fill="#db2777" font-weight="bold">Riya's</text>
+                <text x="200" y="152" text-anchor="middle" font-family="'Dancing Script',cursive,serif" font-size="30" fill="#9333ea">5th Birthday! &#127874;</text>
+                <text x="200" y="188" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#7c3aed">&#128197; Sunday, 9th March 2025</text>
+                <text x="200" y="210" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#7c3aed">&#128566; 6:00 PM Onwards</text>
+                <text x="200" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#7c3aed">&#128205; No.12, Rose Street, Namakkal</text>
+                <text x="200" y="262" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#db2777" letter-spacing="2">&#127880; Come &amp; Celebrate With Us! &#127880;</text>
+            </svg>
+            <div class="portfolio-label">Birthday Invitation</div>
+        </div>
+
+        <div class="portfolio-item reveal reveal-delay-3">
+            <svg width="100%" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gopBg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0f172a"/><stop offset="100%" style="stop-color:#1e293b"/></linearGradient>
+                    <linearGradient id="gopGold2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f59e0b"/><stop offset="100%" style="stop-color:#fcd34d"/></linearGradient>
+                </defs>
+                <rect width="400" height="280" fill="url(#gopBg2)"/>
+                <text x="200" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#fcd34d" letter-spacing="6">&#127882; WE ARE OPENING &#127882;</text>
+                <text x="200" y="75" text-anchor="middle" font-size="28">&#9986;&#65039;</text>
+                <text x="200" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#ffffff" font-weight="bold" letter-spacing="3">GRAND</text>
+                <text x="200" y="145" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="url(#gopGold2)" font-weight="bold" letter-spacing="3">OPENING</text>
+                <text x="200" y="172" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#fcd34d" letter-spacing="2">Sri Lakshmi Silks</text>
+                <text x="200" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#94a3b8" letter-spacing="2">&#128197; 20th April 2025 &middot; 10:00 AM</text>
+                <text x="200" y="225" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#94a3b8" letter-spacing="1">&#128205; Gandhi Road, Namakkal - 637001</text>
+                <rect x="120" y="242" width="160" height="24" rx="12" fill="url(#gopGold2)"/>
+                <text x="200" y="258" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#0f172a" font-weight="bold" letter-spacing="2">JOIN US &amp; CELEBRATE!</text>
+            </svg>
+            <div class="portfolio-label">Grand Opening Invite</div>
+        </div>
+
+        <div class="portfolio-item reveal reveal-delay-4">
+            <svg width="100%" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="hwBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f0fdf4"/><stop offset="100%" style="stop-color:#dcfce7"/></linearGradient>
+                </defs>
+                <rect width="400" height="280" fill="url(#hwBg)"/>
+                <text x="20" y="50" font-size="24" opacity="0.25">&#127807;</text>
+                <text x="355" y="50" font-size="24" opacity="0.25">&#127807;</text>
+                <rect x="10" y="10" width="380" height="260" fill="none" stroke="#16a34a" stroke-width="1" opacity="0.3" rx="8"/>
+                <text x="200" y="62" text-anchor="middle" font-size="28">&#127969;</text>
+                <text x="200" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#15803d" letter-spacing="5">GRIHA PRAVESH</text>
+                <text x="200" y="128" text-anchor="middle" font-family="'Dancing Script',cursive,serif" font-size="28" fill="#14532d" font-weight="bold">Housewarming</text>
+                <text x="200" y="155" text-anchor="middle" font-family="'Dancing Script',cursive,serif" font-size="22" fill="#16a34a">Ceremony</text>
+                <text x="200" y="182" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#166534">Mr. &amp; Mrs. Suresh Kumar</text>
+                <text x="200" y="213" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#166534">&#128197; Sunday, 18th May 2025 &middot; 9:00 AM</text>
+                <text x="200" y="233" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#166534">&#128205; New No.5, Mango Street, Salem</text>
+                <text x="200" y="260" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#16a34a" letter-spacing="3">&#129518; BLESSINGS WELCOME &#129518;</text>
+            </svg>
+            <div class="portfolio-label">Housewarming Invite</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- PAGE 6: CONTENT WRITING -->
+<div class="page" id="page6">
+    <h2 class="section-title reveal">Content Writing Samples</h2>
+    <div class="content-blocks">
+        <div class="content-block reveal reveal-delay-1">
+            <h3 class="content-block-title">Social Media Caption</h3>
+            <p class="content-sample">"Your brand deserves to shine &#10024; Let's create content that not only looks good but feels authentic and connects with your audience on a deeper level. Ready to elevate your social presence?"</p>
+        </div>
+        <div class="content-block reveal reveal-delay-2">
+            <h3 class="content-block-title">Blog Introduction</h3>
+            <p class="content-sample">"In today's digital age, visual storytelling has become more important than ever. Whether you're launching a new product or celebrating a milestone, the right design can make all the difference..."</p>
+        </div>
+        <div class="content-block reveal reveal-delay-3">
+            <h3 class="content-block-title">Instagram Reel Script</h3>
+            <p class="content-sample">"Hook: Want designs that stop the scroll? Here's how I create posters that actually get noticed. First, I start with bold colors... Then add typography that speaks... Finally, the magic touch..."</p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 7: QUOTE -->
+<div class="page quote-page" id="page7">
+    <svg class="leaf-decor leaf-top-left" viewBox="0 0 100 100"><path d="M50 20 L60 40 L50 60 L40 40 Z" fill="#d4a59a" opacity="0.2"/></svg>
+    <p class="large-quote reveal">
+        <span class="quote-accent">Designs</span> that attract.
+        <span class="quote-accent">Content</span> that connects.
+        <span class="quote-accent">Results</span> that matter.
+    </p>
+    <svg class="leaf-decor leaf-bottom-right" viewBox="0 0 100 100"><path d="M50 20 L60 40 L50 60 L40 40 Z" fill="#a8927d" opacity="0.2"/></svg>
+</div>
+
+<!-- PAGE 8: SKILLS -->
+<div class="page" id="page8">
+    <div class="skills-section">
+        <h2 class="section-title reveal">My Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item skill-clickable reveal reveal-delay-1" data-desc="I create eye-catching posters for businesses, events, festivals, and promotions using Canva. Every poster is designed to grab attention and represent your brand beautifully.">
+                <div class="skill-icon-text">&#127912;</div>
+                <p class="skill-name">Canva Design</p>
+                <p class="skill-tap-hint">Tap to know more</p>
+            </div>
+            <div class="skill-item skill-clickable reveal reveal-delay-2" data-desc="From restaurant posters to sale offers — I design digital posters that are bold, colorful, and scroll-stopping. Perfect for sharing on WhatsApp, Instagram, and print.">
+                <div class="skill-icon-text">&#128444;&#65039;</div>
+                <p class="skill-name">Poster Design</p>
+                <p class="skill-tap-hint">Tap to know more</p>
+            </div>
+            <div class="skill-item skill-clickable reveal reveal-delay-3" data-desc="I design beautiful invitations for weddings, birthdays, housewarmings, and grand openings. Elegant, personalized, and ready to share digitally or print.">
+                <div class="skill-icon-text">&#128140;</div>
+                <p class="skill-name">Invitation Design</p>
+                <p class="skill-tap-hint">Tap to know more</p>
+            </div>
+            <div class="skill-item skill-clickable reveal reveal-delay-4" data-desc="I write clear, engaging content for social media captions, product descriptions, and promotional posts. Content that sounds natural and connects with your audience.">
+                <div class="skill-icon-text">&#9997;&#65039;</div>
+                <p class="skill-name">Content Writing</p>
+                <p class="skill-tap-hint">Tap to know more</p>
+            </div>
+            <div class="skill-item skill-clickable reveal reveal-delay-5" data-desc="I write well-structured blog posts on topics related to your business or niche. Good blogs help your brand get noticed online and build trust with readers.">
+                <div class="skill-icon-text">&#128221;</div>
+                <p class="skill-name">Blog Writing</p>
+                <p class="skill-tap-hint">Tap to know more</p>
+            </div>
+            <div class="skill-item skill-clickable reveal reveal-delay-6" data-desc="I create ready-to-post captions, reel scripts, and hashtag sets for Instagram and Facebook. Content that fits your brand voice and keeps your audience engaged.">
+                <div class="skill-icon-text">&#128241;</div>
+                <p class="skill-name">Social Media Content</p>
+                <p class="skill-tap-hint">Tap to know more</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SKILL POPUP -->
+<div id="skillPopup" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9999; align-items:center; justify-content:center;">
+    <div class="popup-inner">
+        <div id="popupIcon" style="font-size:42px; margin-bottom:14px;"></div>
+        <h3 id="popupTitle" style="font-family:'Playfair Display',serif; font-size:22px; color:#3d3226; margin-bottom:16px;"></h3>
+        <p id="popupDesc" style="font-size:15px; color:#6b5b4a; line-height:1.75;"></p>
+        <button onclick="document.getElementById('skillPopup').style.display='none'" style="margin-top:26px; background:linear-gradient(135deg,#d4a59a,#c28a7d); color:#fff; border:none; border-radius:30px; padding:11px 30px; font-size:14px; cursor:pointer; font-family:'Montserrat',sans-serif; letter-spacing:1px;">Close</button>
+    </div>
+</div>
+
+<!-- PAGE 9: CATEGORIES -->
+<div class="page" id="page9">
+    <h2 class="section-title reveal">Poster Categories I Design</h2>
+    <div class="categories-grid">
+        <div class="category-item reveal reveal-delay-1"><div class="category-emoji">&#127869;&#65039;</div><p class="category-name">Food Business</p></div>
+        <div class="category-item reveal reveal-delay-2"><div class="category-emoji">&#127874;</div><p class="category-name">Birthday Party</p></div>
+        <div class="category-item reveal reveal-delay-3"><div class="category-emoji">&#127882;</div><p class="category-name">Opening Ceremony</p></div>
+        <div class="category-item reveal reveal-delay-4"><div class="category-emoji">&#129518;</div><p class="category-name">Festival Posters</p></div>
+        <div class="category-item reveal reveal-delay-1"><div class="category-emoji">&#128241;</div><p class="category-name">Reel Covers</p></div>
+        <div class="category-item reveal reveal-delay-2"><div class="category-emoji">&#127916;</div><p class="category-name">Thumbnails</p></div>
+        <div class="category-item reveal reveal-delay-3"><div class="category-emoji">&#127914;</div><p class="category-name">Event Posters</p></div>
+        <div class="category-item reveal reveal-delay-4"><div class="category-emoji">&#127919;</div><p class="category-name">Offers &amp; Promotions</p></div>
+    </div>
+</div>
+
+<!-- PAGE 10: CONTACT -->
+<div class="page contact-page" id="page10">
+    <div class="contact-content">
+        <p class="contact-title reveal">Let's Work Together!</p>
+        <div class="workspace-illustration reveal reveal-delay-1">&#9749;&#128241;&#128188;&#127807;</div>
+        <div class="contact-details reveal reveal-delay-2">
+            <div class="contact-item"><span class="contact-icon">&#128231;</span><span>harinisuriya07@gmail.com</span></div>
+            <div class="contact-item"><span class="contact-icon">&#128241;</span><span>+91 73970 06798</span></div>
+        </div>
+        <p class="thank-you reveal reveal-delay-3">Thank You For Visiting My Portfolio! &#127800;</p>
+    </div>
+</div>
+
+<script>
+    // Scroll Reveal
+    const revEls = document.querySelectorAll('.reveal');
+    const revObs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    revEls.forEach(el => revObs.observe(el));
+    document.querySelectorAll('#page1 .reveal').forEach(el => el.classList.add('visible'));
+
+    // Nav dots
+    const navDots = document.querySelectorAll('.nav-dot');
+    const pages = document.querySelectorAll('.page');
+    navDots.forEach((dot, i) => {
+        dot.addEventListener('click', () => pages[i].scrollIntoView({ behavior: 'smooth' }));
+    });
+    window.addEventListener('scroll', () => {
+        let cur = 0;
+        pages.forEach((p, i) => { if (window.scrollY >= p.offsetTop - window.innerHeight / 2) cur = i + 1; });
+        navDots.forEach(d => { d.classList.remove('active'); if (d.getAttribute('data-page') == cur) d.classList.add('active'); });
+    });
+
+    // Skill popup
+    const popup = document.getElementById('skillPopup');
+    document.querySelectorAll('.skill-clickable').forEach(card => {
+        card.addEventListener('click', () => {
+            document.getElementById('popupIcon').textContent = card.querySelector('.skill-icon-text').textContent;
+            document.getElementById('popupTitle').textContent = card.querySelector('.skill-name').textContent;
+            document.getElementById('popupDesc').textContent = card.getAttribute('data-desc');
+            popup.style.display = 'flex';
+        });
+    });
+    popup.addEventListener('click', function(e) { if (e.target === this) this.style.display = 'none'; });
+</script>
+</body>
+</html>
